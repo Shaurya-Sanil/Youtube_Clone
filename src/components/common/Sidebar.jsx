@@ -3,14 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { CHANNELS, HIDDEN_CHANNELS } from '../../utils/constants';
 import '../../styles/sidebar.css';
 
-export default function Sidebar() {
+export default function Sidebar({ closed }) {
     const [showMoreChannels, setShowMoreChannels] = useState(false);
     const location = useLocation();
 
     const isActive = (path) => location.pathname === path ? 'active' : '';
 
     return (
-        <nav className="sidebar">
+        <nav className={`sidebar ${closed ? 'sidebar-closed' : ''}`}>
             <Link to="/">
                 <div className={`sidebar-link ${isActive('/')}`}>
                     <img src="icons/home.svg" alt="home" />

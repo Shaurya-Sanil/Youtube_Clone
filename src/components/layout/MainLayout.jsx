@@ -1,31 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from '../common/Header';
 import Sidebar from '../common/Sidebar';
 
 export default function MainLayout({ children }) {
+    const [sidebarClosed, setSidebarClosed] = useState(false);
+
+    // general.css shifts the page content using a class on <body>
     useEffect(() => {
-        const hamburgerMenu = document.querySelector('.hamburger-menu');
-        const body = document.querySelector('body');
-        const sidebar = document.querySelector('.sidebar');
-
-        if (hamburgerMenu) {
-            hamburgerMenu.addEventListener('click', () => {
-                body.classList.toggle('sidebar-closed');
-                sidebar.classList.toggle('sidebar-closed');
-            });
-        }
-
-        return () => {
-            if (hamburgerMenu) {
-                hamburgerMenu.removeEventListener('click', () => { });
-            }
-        };
-    }, []);
+        document.body.classList.toggle('sidebar-closed', sidebarClosed);
+    }, [sidebarClosed]);
 
     return (
         <>
-            <Header />
-            <Sidebar />
+            <Header onMenuClick={() => setSidebarClosed((closed) => !closed)} />
+            <Sidebar closed={sidebarClosed} />
             {children}
         </>
     );

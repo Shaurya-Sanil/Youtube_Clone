@@ -4,7 +4,7 @@ import { useTheme } from '../../hooks/useTheme';
 import { useNotification } from '../../hooks/useNotification';
 import '../../styles/header.css';
 
-export default function Header() {
+export default function Header({ onMenuClick }) {
     const { theme, toggleTheme } = useTheme();
     const { notification, showNotification } = useNotification();
 
@@ -45,7 +45,7 @@ export default function Header() {
         <>
             <header className="header">
                 <div className="left-section">
-                    <img className="hamburger-menu" src="icons/hamburger-menu.svg" alt="menu" />
+                    <img className="hamburger-menu" src="icons/hamburger-menu.svg" alt="menu" onClick={onMenuClick} />
                     <Link to="/">
                         <img className="youtube-logo" src="icons/youtube-logo.svg" alt="YouTube" />
                     </Link>
