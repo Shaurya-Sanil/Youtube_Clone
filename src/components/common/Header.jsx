@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../../hooks/useTheme';
 import { useNotification } from '../../hooks/useNotification';
@@ -13,21 +13,22 @@ export default function Header({ onMenuClick }) {
         showNotification(`Switched to ${newTheme} mode!`);
     };
 
+    const [query, setQuery] = useState('');
+    const [showSearchError, setShowSearchError] = useState(false);
+    const searchInputRef = useRef(null);
+
     const handleSearch = () => {
-        const searchInput = document.querySelector('.search-bar');
-        if (searchInput?.value.trim()) {
-            showNotification(`🔍 Searching for: "${searchInput.value}"`);
-            searchInput.value = '';
-        } else if (searchInput) {
-            searchInput.focus();
-            searchInput.style.borderColor = '#ff0000';
-            setTimeout(() => {
-                searchInput.style.borderColor = '';
-            }, 2000);
+        if (query.trim()) {
+            showNotification(`🔍 Searching for: "${query.trim()}"`);
+            setQuery('');
+        } else {
+            searchInputRef.current?.focus();
+            setShowSearchError(true);
+            setTimeout(() => setShowSearchError(false), 2000);
         }
     };
 
-    const handleKeyPress = (e) => {
+    const handleKeyDown = (e) => {
         if (e.key === 'Enter') {
             handleSearch();
         }
@@ -52,10 +53,14 @@ export default function Header({ onMenuClick }) {
                 </div>
                 <div className="middle-section">
                     <input
+                        ref={searchInputRef}
                         className="search-bar"
                         type="text"
                         placeholder="Search"
-                        onKeyPress={handleKeyPress}
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        style={showSearchError ? { borderColor: '#ff0000' } : undefined}
                     />
                     <button className="search-button" onClick={handleSearch}>
                         <img className="search-icon" src="icons/search.svg" alt="search" />
