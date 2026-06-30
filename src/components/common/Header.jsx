@@ -46,7 +46,7 @@ export default function Header({ onMenuClick }) {
         <>
             <header className="header">
                 <div className="left-section">
-                    <img className="hamburger-menu" src="icons/hamburger-menu.svg" alt="menu" onClick={onMenuClick} />
+                    <img className="hamburger-menu" src="icons/hamburger-menu.svg" alt="menu" role="button" aria-label="Toggle sidebar" onClick={onMenuClick} />
                     <Link to="/">
                         <img className="youtube-logo" src="icons/youtube-logo.svg" alt="YouTube" />
                     </Link>
@@ -62,17 +62,17 @@ export default function Header({ onMenuClick }) {
                         onKeyDown={handleKeyDown}
                         style={showSearchError ? { borderColor: '#ff0000' } : undefined}
                     />
-                    <button className="search-button" onClick={handleSearch}>
+                    <button className="search-button" onClick={handleSearch} aria-label="Search">
                         <img className="search-icon" src="icons/search.svg" alt="search" />
                         <div className="tooltip">Search</div>
                     </button>
-                    <button className="voice-search-button">
+                    <button className="voice-search-button" aria-label="Search with your voice">
                         <img className="voice-search-icon" src="icons/voice-search-icon.svg" alt="voice" />
                         <div className="tooltip">Search with your voice</div>
                     </button>
                 </div>
                 <div className="right-section">
-                    <button id="theme-toggle" onClick={handleThemeToggle}>
+                    <button id="theme-toggle" onClick={handleThemeToggle} aria-label="Toggle dark mode">
                         {theme === 'dark' ? '☀️' : '🌙'}
                     </button>
                     <div className="upload-icon-container" onClick={handleUploadClick}>
