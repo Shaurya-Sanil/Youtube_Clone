@@ -13,14 +13,14 @@ export default function VideoPreview({ video }) {
         <div className="video-preview">
             <div className="thumbnail-row">
                 <a href={video.link} target="_blank" rel="noopener noreferrer">
-                    <img className="thumbnail" src={video.thumbnail} alt={video.title} />
+                    <img className="thumbnail" src={video.thumbnail} alt={video.title} loading="lazy" />
                 </a>
                 <div className="video-time">{video.duration}</div>
             </div>
             <div className="video-info-grid">
                 <div className="channel-picture">
                     <a href={video.channelUrl} target="_blank" rel="noopener noreferrer">
-                        <img className="profile-picture" src={video.channelImage} alt={video.author} />
+                        <img className="profile-picture" src={video.channelImage} alt={video.author} loading="lazy" />
                     </a>
                 </div>
                 <div className="video-info">
