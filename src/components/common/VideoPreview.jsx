@@ -12,9 +12,13 @@ export default function VideoPreview({ video }) {
     return (
         <div className="video-preview">
             <div className="thumbnail-row">
-                <a href={video.link} target="_blank" rel="noopener noreferrer">
+                {video.link ? (
+                    <a href={video.link} target="_blank" rel="noopener noreferrer">
+                        <img className="thumbnail" src={video.thumbnail} alt={video.title} loading="lazy" />
+                    </a>
+                ) : (
                     <img className="thumbnail" src={video.thumbnail} alt={video.title} loading="lazy" />
-                </a>
+                )}
                 <div className="video-time">{video.duration}</div>
             </div>
             <div className="video-info-grid">
