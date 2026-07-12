@@ -78,3 +78,11 @@
     bottom: 8px;
     right: 5px;
 }
+
+.video-section {
+    margin-bottom: 40px;
+}
+
+.video-section h2 {
+    margin: 0 0 16px;
+}

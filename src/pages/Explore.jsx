@@ -53,25 +53,31 @@ export default function Explore() {
 
     return (
         <main>
-            <section className="video-grid">
+            <section className="video-section">
                 <h2>Trending</h2>
-                {trendingVideos.map((video) => (
-                    <VideoPreview key={video.id} video={video} />
-                ))}
+                <div className="video-grid">
+                    {trendingVideos.map((video) => (
+                        <VideoPreview key={video.id} video={video} />
+                    ))}
+                </div>
             </section>
 
-            <section className="video-grid">
+            <section className="video-section">
                 <h2>Music</h2>
-                {musicVideos.map((video) => (
-                    <VideoPreview key={video.id} video={video} />
-                ))}
+                <div className="video-grid">
+                    {musicVideos.map((video) => (
+                        <VideoPreview key={video.id} video={video} />
+                    ))}
+                </div>
             </section>
 
-            <section className="video-grid">
+            <section className="video-section">
                 <h2>Gaming</h2>
-                {gamingVideos.map((video) => (
-                    <VideoPreview key={video.id} video={video} />
-                ))}
+                <div className="video-grid">
+                    {gamingVideos.map((video) => (
+                        <VideoPreview key={video.id} video={video} />
+                    ))}
+                </div>
             </section>
         </main>
     );
