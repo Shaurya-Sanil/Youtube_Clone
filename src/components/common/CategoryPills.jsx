@@ -1,18 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { CATEGORIES } from '../../utils/constants';
 import '../../styles/general.css';
 
-export default function CategoryPills() {
-    const [activeCategory, setActiveCategory] = useState('All');
-
+export default function CategoryPills({ active = 'All', onChange }) {
     return (
         <div className="category-pills-container">
             <div className="category-pills">
                 {CATEGORIES.map((category) => (
                     <button
                         key={category}
-                        className={`pill ${activeCategory === category ? 'active' : ''}`}
-                        onClick={() => setActiveCategory(category)}
+                        className={`pill ${active === category ? 'active' : ''}`}
+                        onClick={() => onChange?.(category)}
                     >
                         {category}
                     </button>

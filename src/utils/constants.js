@@ -12,6 +12,8 @@ export const HIDDEN_CHANNELS = [
 
 export const CATEGORIES = [
     'All',
+    'Programming',
+    'Tech',
     'JavaScript',
     'Python',
     'Web Development',
