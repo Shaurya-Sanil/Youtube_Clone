@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import CategoryPills from '../components/common/CategoryPills';
 import VideoPreview from '../components/common/VideoPreview';
 import '../styles/video.css';
 
 export default function Home() {
+    const [category, setCategory] = useState('All');
     const videos = [
         {
             id: 1,
             title: 'Java Full Course for free ☕',
+            category: 'Programming',
             author: 'Bro Code',
             views: '11M',
             uploadedAt: '3 years ago',
@@ -21,6 +23,7 @@ export default function Home() {
         {
             id: 2,
             title: "Razer's new keyboard is basically cheating",
+            category: 'Tech',
             author: 'optimum',
             views: '4.1M',
             uploadedAt: '2 months ago',
@@ -34,6 +37,7 @@ export default function Home() {
         {
             id: 3,
             title: "Gordon Ramsay Enters An Indian Cooking Competition | Gordon's Great Escape",
+            category: 'Cooking',
             author: 'Gordon Ramsay',
             views: '14M',
             uploadedAt: '5 years ago',
@@ -47,6 +51,7 @@ export default function Home() {
         {
             id: 4,
             title: 'My 6 Billion $ Setup Tour',
+            category: 'Gaming',
             author: 'Pewdiepie',
             views: '10M',
             uploadedAt: '2 years ago',
@@ -59,15 +64,21 @@ export default function Home() {
         },
     ];
 
+    const shown = category === 'All' ? videos : videos.filter((v) => v.category === category);
+
     return (
         <>
-            <CategoryPills />
+            <CategoryPills active={category} onChange={setCategory} />
             <main>
-                <section className="video-grid">
-                    {videos.map((video) => (
-                        <VideoPreview key={video.id} video={video} />
-                    ))}
-                </section>
+                {shown.length === 0 ? (
+                    <p className="empty-category">No videos in {category} yet.</p>
+                ) : (
+                    <section className="video-grid">
+                        {shown.map((video) => (
+                            <VideoPreview key={video.id} video={video} />
+                        ))}
+                    </section>
+                )}
             </main>
         </>
     );
