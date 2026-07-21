@@ -6,8 +6,8 @@ A YouTube homepage clone, first built with plain HTML/CSS/JS and later rebuilt i
 
 - Home, Explore, Subscriptions and Library pages with React Router
 - Collapsible sidebar with subscribed channels and a "Show more" list
-- Category pills on the home page
-- Light / dark theme toggle, saved in `localStorage`
+- Category pills that filter the home page videos
+- Light / dark theme toggle, saved in `localStorage` (first visit follows the system theme)
 - Subscribe buttons, search and toast notifications
 
 ## Tech stack
